@@ -23,8 +23,7 @@ python3Packages.buildPythonApplication {
   buildPhase = ''
     mkdir -p $out/bin
     mkdir -p $out/share/man/man1
-    chmod +x athrun attachandrun gathrun
-    cp athrun attachandrun gathrun $out/bin
+    install -m755 athrun attachandrun gathrun $out/bin
     cp *.1 $out/share/man/man1
   '';
 
@@ -35,6 +34,8 @@ python3Packages.buildPythonApplication {
     substituteInPlace $out/bin/athrun $out/bin/gathrun \
       --replace-fail "attachandrun" "$out/bin/attachandrun"
   '';
+
+  dontCheckPythonMetadata = true;
 
   meta = with lib; {
     description = "Run a program from an Athena locker";

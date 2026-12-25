@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "pyhesiodfs";
-  version = "2.0";
+  version = "2.1";
 
   src = fetchFromForgejo {
     domain = "forgejo.mit.edu";
     owner = "SIPB";
     repo = "pyhesiodfs";
     rev = "v${version}";
-    hash = "sha256-eirRm9NPbw+7jbgijZ9J6pIM4iBZjjGL60E0Jt8+rcg=";
+    hash = "sha256-HEjBQXbNJEOHiAPgTXi0fKGlFws4DOQt2pXYlhLBKW0=";
   };
 
   pyproject = true;
